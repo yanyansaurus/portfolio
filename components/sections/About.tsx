@@ -63,6 +63,7 @@ export default function About() {
                       transition={{ type: "spring", bounce: 0.6 }}
                       className="absolute bottom-0 left-0 right-0 flex justify-center pointer-events-none z-20"
                     >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img 
                         src="https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png" 
                         alt="Kyrie Irving" 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, FormEvent } from "react";
-import { Send, Mail, MapPin, GitBranch, Briefcase, CheckCircle2, Calendar } from "lucide-react";
+import { Send, Mail, MapPin, GitBranch, Briefcase, CheckCircle2 } from "lucide-react";
 import FadeIn from "@/components/ui/FadeIn";
 import { PopupButton } from "react-calendly";
 import { sendEmailAction } from "@/app/actions/sendEmail";
@@ -41,7 +41,7 @@ export default function Contact() {
       } else {
         alert(`Failed to send message: ${result.error}`);
       }
-    } catch (err) {
+    } catch {
       alert("An unexpected error occurred. Please try again.");
     } finally {
       setLoading(false);

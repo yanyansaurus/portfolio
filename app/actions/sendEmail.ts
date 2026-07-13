@@ -25,8 +25,8 @@ export async function sendEmailAction(formData: { name: string; email: string; m
     }
 
     return { success: true };
-  } catch (error: any) {
+  } catch (error) {
     console.error("Email Sending Error:", error);
-    return { success: false, error: error.message || "Failed to send email" };
+    return { success: false, error: error instanceof Error ? error.message : "Failed to send email" };
   }
 }
