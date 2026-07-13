@@ -2,26 +2,94 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Smooth scrolling ─────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Design tokens ────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background:   #eceae6;
+  --foreground:   #1a1a2e;
+  --card:         #e2dfda;
+  --card-border:  #d0cdc8;
+  --muted:        #6b6b7a;
+  --accent:       #16c5d0;
+  --accent-dark:  #1a3457;
+  --accent-hover: #0fa8b2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background:   #0d0d12;
+  --foreground:   #f0f0f0;
+  --card:         #13131a;
+  --card-border:  #1e1e2e;
+  --muted:        #8888a0;
+  --accent:       #16c5d0;
+  --accent-dark:  #2eb5c9;
+  --accent-hover: #0fa8b2;
 }
 
+/* ── Base ─────────────────────────────────────────────── */
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
+/* ── Typography utilities ─────────────────────────────── */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Brutalist section label — e.g. "// WELCOME" */
+  .section-label {
+    @apply text-xs font-bold uppercase tracking-[0.25em];
+    color: var(--accent);
+    letter-spacing: 0.25em;
+  }
+
+  /* Accent underline on hover for nav links */
+  .nav-link {
+    @apply relative text-xs font-semibold uppercase tracking-[0.2em] transition-colors duration-200;
+    color: var(--muted);
+  }
+  .nav-link::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-0 transition-all duration-300;
+    background: var(--accent);
+  }
+  .nav-link:hover {
+    color: var(--foreground);
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+  }
+  .nav-link.active {
+    color: var(--foreground);
+  }
+
+  /* Red-border category blocks (about section) */
+  .skill-category {
+    @apply pl-4 py-1;
+    border-left: 3px solid var(--accent);
+  }
+}
+
+/* ── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999px;
+  opacity: 0.5;
 }

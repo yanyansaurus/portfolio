@@ -1,0 +1,30 @@
+{
+  "files.autoSave": "afterDelay",
+  "editor.acceptSuggestionOnEnter": "off",
+
+  // Disable VS Code's built-in CSS validator — it doesn't know Tailwind at-rules
+  // (@tailwind, @apply, @layer). Tailwind CSS IntelliSense handles validation instead.
+  "css.validate": false,
+  "scss.validate": false,
+  "less.validate": false,
+
+  // Associate .css files with the tailwindcss language mode so IntelliSense
+  // provides class completions and suppresses unknown at-rule warnings.
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+
+  // Point the Tailwind extension at your config file
+  "tailwindCSS.experimental.configFile": "./tailwind.config.ts",
+
+  // Enable IntelliSense suggestions inside string attributes
+  "editor.quickSuggestions": {
+    "strings": true
+  },
+
+  // Validate Tailwind class names in these file types
+  "tailwindCSS.includeLanguages": {
+    "typescript": "javascript",
+    "typescriptreact": "javascript"
+  }
+}
