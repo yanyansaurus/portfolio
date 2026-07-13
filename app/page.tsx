@@ -35,43 +35,46 @@ export default function Home() {
            */}
           <SectionIndicator />
 
-          {/* 01 — HOME */}
-          <Hero />
+          {/* Main content wrapper to prevent overlap with the fixed sidebar */}
+          <div className="lg:pl-24 xl:pl-32">
+            {/* 01 — HOME */}
+            <Hero />
 
-          <Divider />
+            <Divider />
 
-          {/* 02 — ABOUT */}
-          <FadeIn direction="up">
-            <About />
-          </FadeIn>
+            {/* 02 — ABOUT */}
+            <FadeIn direction="up">
+              <About />
+            </FadeIn>
 
-          <Divider />
+            <Divider />
 
-          {/* 03 — EXPERIENCE */}
-          <FadeIn direction="up">
-            <Experience />
-          </FadeIn>
+            {/* 03 — EXPERIENCE */}
+            <FadeIn direction="up">
+              <Experience />
+            </FadeIn>
 
-          <Divider />
+            <Divider />
 
-          {/* 03 — PROJECTS */}
-          <FadeIn direction="up">
-            <Projects />
-          </FadeIn>
+            {/* 04 — PROJECTS */}
+            <FadeIn direction="up">
+              <Projects />
+            </FadeIn>
 
-          <Divider />
+            <Divider />
 
-          {/* 04 — SKILLS */}
-          <FadeIn direction="up">
-            <Skills />
-          </FadeIn>
+            {/* 05 — SKILLS */}
+            <FadeIn direction="up">
+              <Skills />
+            </FadeIn>
 
-          <Divider />
+            <Divider />
 
-          {/* 05 — CONTACT */}
-          <FadeIn direction="up">
-            <Contact />
-          </FadeIn>
+            {/* 06 — CONTACT */}
+            <FadeIn direction="up">
+              <Contact />
+            </FadeIn>
+          </div>
 
           {/* Footer */}
           <footer

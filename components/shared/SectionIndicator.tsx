@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const SECTIONS = [
   { id: "hero",       label: "HOME"       },
@@ -45,13 +46,20 @@ export default function SectionIndicator() {
       aria-label="Section navigation"
     >
       {/* Counter */}
-      <div className="mb-6 flex items-baseline gap-1">
-        <span
-          className="text-2xl font-black tabular-nums leading-none"
-          style={{ color: "var(--accent)" }}
-        >
-          {String(activeIndex + 1).padStart(2, "0")}
-        </span>
+      <div className="mb-8 flex items-baseline gap-1 overflow-hidden h-8">
+        <AnimatePresence mode="popLayout">
+          <motion.span
+            key={activeIndex}
+            initial={{ y: "100%", opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: "-100%", opacity: 0 }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            className="text-2xl font-black tabular-nums leading-none block"
+            style={{ color: "var(--accent)" }}
+          >
+            {String(activeIndex + 1).padStart(2, "0")}
+          </motion.span>
+        </AnimatePresence>
         <span className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
           / {String(SECTIONS.length).padStart(2, "0")}
         </span>
@@ -71,28 +79,52 @@ export default function SectionIndicator() {
             <button
               key={section.id}
               onClick={() => scrollTo(section.id)}
-              className="relative flex items-center gap-3 py-2.5"
+              className="relative flex items-center gap-4 py-3 group"
               aria-label={`Scroll to ${section.label}`}
             >
-              {/* Dot */}
-              <div
-                className="relative z-10 h-2.5 w-2.5 rounded-full border-2 shrink-0 transition-all duration-300"
-                style={{
-                  borderColor: isActive ? "var(--accent)" : "var(--card-border)",
-                  background:  isActive ? "var(--accent)" : "transparent",
-                  transform:   isActive ? "scale(1.3)"  : "scale(1)",
-                }}
-              />
+              {/* Dot Container */}
+              <div className="relative flex items-center justify-center w-3 h-3 shrink-0">
+                {/* Background dot (inactive) */}
+                <div 
+                  className="w-1.5 h-1.5 rounded-full transition-colors duration-300"
+                  style={{ background: isActive ? "transparent" : "var(--card-border)" }}
+                />
+                
+                {/* Active animated indicator (glides between positions) */}
+                {isActive && (
+                  <motion.div
+                    layoutId="activeSectionDot"
+                    className="absolute inset-0 rounded-full"
+                    style={{ background: "var(--accent)" }}
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  />
+                )}
+
+                {/* Pulse ring for active dot */}
+                {isActive && (
+                  <motion.div
+                    layoutId="activeSectionPulse"
+                    className="absolute inset-0 rounded-full"
+                    style={{ border: "1px solid var(--accent)" }}
+                    animate={{ scale: [1, 2.5], opacity: [0.8, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeOut" }}
+                  />
+                )}
+              </div>
+              
               {/* Label */}
-              <span
-                className="text-[10px] font-bold uppercase tracking-[0.2em] whitespace-nowrap transition-all duration-300"
-                style={{
-                  color:   isActive ? "var(--foreground)" : "transparent",
+              <motion.span
+                initial={false}
+                animate={{ 
+                  x: isActive ? 0 : -10,
                   opacity: isActive ? 1 : 0,
+                  color: isActive ? "var(--foreground)" : "transparent"
                 }}
+                transition={{ duration: 0.3 }}
+                className="text-[10px] font-bold uppercase tracking-[0.2em] whitespace-nowrap"
               >
                 {section.label}
-              </span>
+              </motion.span>
             </button>
           );
         })}
