@@ -10,6 +10,15 @@ export interface Experience {
 export const experienceData: Experience[] = [
   {
     id: 1,
+    title: "Freelance Software Developer",
+    organization: "Independent",
+    date: "2026",
+    description:
+      "Developing and architecting SaaS platforms and AI automation systems. Utilizing modern tools like Claude Code and Docker to streamline development, deployment, and operational efficiency.",
+    techStack: ["AI Systems", "Claude Code", "Docker", "SaaS"],
+  },
+  {
+    id: 2,
     title: "Hackathon Participant",
     organization: "ACM TECHSPRINT & Devkada",
     date: "2026",
@@ -18,7 +27,7 @@ export const experienceData: Experience[] = [
     techStack: ["React", "Next.js", "Prototyping", "Teamwork"],
   },
   {
-    id: 2,
+    id: 3,
     title: "Community Member & Volunteer",
     organization: "Google Developer Group (GDG) Davao",
     date: "2025",
@@ -27,7 +36,7 @@ export const experienceData: Experience[] = [
     techStack: ["Community", "Networking", "Web Technologies"],
   },
   {
-    id: 3,
+    id: 4,
     title: "Community Member",
     organization: "AWS Davao Group",
     date: "2025",
@@ -36,7 +45,7 @@ export const experienceData: Experience[] = [
     techStack: ["AWS", "Cloud Computing", "Infrastructure"],
   },
   {
-    id: 4,
+    id: 5,
     title: "B.S. Computer Science",
     organization: "University of the Philippines (UP) Mindanao",
     date: "2024 – 2028",
